@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h1>Customers</h1>
+<form class="row" method="get"><input name="q" value="{{ q }}" placeholder="Search email"><button>Search</button></form>
+<div class="scroll"><table><tr><th>#</th><th>Email</th><th class="num">Codes</th><th class="num">Balance</th><th>Status</th><th>Joined</th></tr>
+{% for c in customers %}<tr><td>{{ c.id }}</td><td><a href="{{ url_for('admin.customer', cid=c.id) }}">{{ c.email }}</a></td><td class="num">{{ c.n_codes }}</td><td class="num">{{ c.bal }}</td><td>{% if c.blocked %}<span class="pill flag">blocked</span>{% else %}ok{% endif %}</td><td>{{ c.created_at }}</td></tr>
+{% else %}<tr><td colspan=6 class="muted">None.</td></tr>{% endfor %}</table></div>
+{% endblock %}

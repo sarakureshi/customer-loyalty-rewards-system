@@ -1,0 +1,5 @@
+<div class="scroll"><table><tr><th>When (UTC)</th><th>Type</th><th>Customer</th><th>IP</th><th>Detail</th></tr>
+{% for e in events %}<tr><td>{{ e.created_at }}</td><td><span class="pill {% if e.kind.startswith('flag_') %}flag{% endif %}">{{ e.kind }}</span></td>
+<td>{% if e.customer_id %}<a href="{{ url_for('admin.customer', cid=e.customer_id) }}">{{ e.email or e.customer_id }}</a>{% else %}&ndash;{% endif %}</td>
+<td>{{ e.ip or '' }}</td><td>{{ e.detail }}</td></tr>
+{% else %}<tr><td colspan=5 class="muted">Nothing here.</td></tr>{% endfor %}</table></div>

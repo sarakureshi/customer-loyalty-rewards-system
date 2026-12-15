@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Code batches</h1>
+<form class="card" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<b>Generate a new batch</b>
+<div class="row"><div><label>Product</label><input name="product" required></div>
+<div><label>Points per box</label><input name="points" type="number" min="1" value="10" required></div>
+<div><label>Number of codes</label><input name="quantity" type="number" min="1" max="100000" required></div></div>
+<p class="muted">The codes download <b>once</b> as a CSV for your printer. Only hashes are kept, so a lost file means voiding this batch and making a new one. New batches are <b>inactive</b> until you activate them (when the boxes ship).</p>
+<button>Generate &amp; download CSV</button></form>
+<div class="scroll"><table><tr><th>#</th><th>Product</th><th>Pts</th><th>Status</th><th class="num">Inactive</th><th class="num">Active</th><th class="num">Redeemed</th><th class="num">Void</th><th></th></tr>
+{% for b in batches %}<tr><td>{{ b.id }}</td><td>{{ b.product }}</td><td>{{ b.points }}</td><td><span class="pill">{{ b.status }}</span></td>
+<td class="num">{{ b.inactive or 0 }}</td><td class="num">{{ b.active or 0 }}</td><td class="num">{{ b.redeemed or 0 }}</td><td class="num">{{ b.void or 0 }}</td>
+<td>{% if b.status != 'void' %}
+{% if b.status == 'draft' %}<form class="inline" method="post" action="{{ url_for('admin.batch_action', bid=b.id, action='active') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="small">Activate</button></form>{% endif %}
+<form class="inline" method="post" action="{{ url_for('admin.batch_action', bid=b.id, action='void') }}" onsubmit="return confirm('Void all unredeemed codes in this batch? This cannot be undone.')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="small danger">Void</button></form>{% endif %}</td></tr>
+{% endfor %}</table></div>
+{% endblock %}

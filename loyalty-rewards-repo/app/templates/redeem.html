@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Enter your box code</h1>
+<p class="muted">Your balance: <b>{{ balance }}</b> points</p>
+<form class="card" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>Code (12 characters, found inside the box)</label>
+<input class="code-input" name="code" placeholder="XXXX-XXXX-XXXX" maxlength="20" autocomplete="off" autofocus required>
+<p><button>Redeem</button></p></form>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Rewards{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav>
+  {% if request.path.startswith('/admin') %}
+    <a class="brand" href="{{ url_for('admin.dashboard') }}">Factory admin</a>
+    {% if session.get('is_admin') %}
+    <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('admin.batches') }}">Batches</a>
+    <a href="{{ url_for('admin.rewards') }}">Rewards</a>
+    <a href="{{ url_for('admin.claims') }}">Claims</a>
+    <a href="{{ url_for('admin.customers') }}">Customers</a>
+    <a href="{{ url_for('admin.events') }}">Fraud &amp; log</a>
+    <form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="secondary small">Log out</button></form>
+    {% endif %}
+  {% else %}
+    <a class="brand" href="{{ url_for('customer.home') }}">Box Rewards</a>
+    {% if session.get('customer_id') %}
+    <a href="{{ url_for('customer.redeem') }}">Enter code</a>
+    <a href="{{ url_for('customer.rewards') }}">Rewards</a>
+    <a href="{{ url_for('customer.history') }}">History</a>
+    <form method="post" action="{{ url_for('customer.logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="secondary small">Log out</button></form>
+    {% else %}
+    <a href="{{ url_for('customer.login') }}">Log in</a>
+    <a href="{{ url_for('customer.register') }}">Sign up</a>
+    {% endif %}
+  {% endif %}
+</nav>
+<main>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></body></html>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>Reward claims</h1>
+<p>{% for k in ['pending','fulfilled','cancelled','all'] %}<a href="?status={{ k }}" {% if k==status %}style="font-weight:700"{% endif %}>{{ k }}</a> &nbsp;{% endfor %}</p>
+<div class="scroll"><table><tr><th>#</th><th>Customer</th><th>Reward</th><th>Cost</th><th>Status</th><th>Date</th><th></th></tr>
+{% for c in claims %}<tr><td>{{ c.id }}</td><td><a href="{{ url_for('admin.customer', cid=c.customer_id) }}">{{ c.email }}</a></td><td>{{ c.name }}</td><td>{{ c.cost }}</td><td>{{ c.status }}</td><td>{{ c.created_at }}</td>
+<td>{% if c.status=='pending' %}
+<form class="inline" method="post" action="{{ url_for('admin.claim_action', cid=c.id, action='fulfil') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="small">Fulfilled</button></form>
+<form class="inline" method="post" action="{{ url_for('admin.claim_action', cid=c.id, action='cancel') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="small secondary">Cancel &amp; refund</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan=7 class="muted">None.</td></tr>{% endfor %}</table></div>
+{% endblock %}

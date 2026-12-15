@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Fraud &amp; activity log</h1>
+<p>{% for k,l in [('flags','Fraud flags'),('fails','Failed redemptions'),('admin','Admin actions'),('all','Everything')] %}<a class="btn {{ '' if kind==k else 'secondary' }}" {% if kind!=k %}style="background:none;color:inherit;border:1px solid var(--line)"{% endif %} href="?kind={{ k }}">{{ l }}</a> {% endfor %}</p>
+{% include "admin/_events_table.html" %}
+{% endblock %}

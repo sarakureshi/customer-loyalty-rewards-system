@@ -1,0 +1,2 @@
+<div class="scroll"><table><tr><th>Date</th><th>Reason</th><th class="num">Points</th></tr>
+{% for l in ledger %}<tr><td>{{ l.created_at }}</td><td>{{ l.reason }}</td><td class="num">{{ '%+d'|format(l.delta) }}</td></tr>{% else %}<tr><td colspan=3 class="muted">None.</td></tr>{% endfor %}</table></div>

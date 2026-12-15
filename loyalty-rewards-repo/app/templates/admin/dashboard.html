@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1>
+<h2>Codes</h2>
+<div class="grid">
+<div class="stat"><b>{{ s.codes_total }}</b><span>generated</span></div>
+<div class="stat"><b>{{ s.codes_active }}</b><span>active, unredeemed</span></div>
+<div class="stat"><b>{{ s.codes_redeemed }}</b><span>redeemed{% if s.codes_total %} ({{ (100*s.codes_redeemed/s.codes_total)|round(1) }}%){% endif %}</span></div>
+<div class="stat"><b>{{ s.codes_void }}</b><span>voided</span></div></div>
+<h2>Points &amp; customers</h2>
+<div class="grid">
+<div class="stat"><b>{{ s.customers }}</b><span>customers</span></div>
+<div class="stat"><b>{{ s.points_issued }}</b><span>points issued</span></div>
+<div class="stat"><b>{{ s.points_spent }}</b><span>points spent</span></div>
+<div class="stat"><b>{{ s.points_outstanding }}</b><span>points outstanding (liability)</span></div>
+<div class="stat"><b><a href="{{ url_for('admin.claims') }}">{{ s.claims_pending }}</a></b><span>claims to fulfil</span></div></div>
+<h2>Last 24 hours</h2>
+<div class="grid">
+<div class="stat"><b>{{ s.redeems_24h }}</b><span>redemptions</span></div>
+<div class="stat"><b>{{ s.fails_24h }}</b><span>failed attempts</span></div>
+<div class="stat"><b style="{% if s.flags_7d %}color:var(--err){% endif %}">{{ s.flags_7d }}</b><span>fraud flags (7 days)</span></div></div>
+<h2>Redemptions per day (14 days)</h2>
+<div class="card">{% set mx = (daily|map(attribute='n')|max) if daily else 1 %}
+{% for d in daily %}<div class="row" style="align-items:center;gap:8px"><span class="muted" style="flex:0 0 90px">{{ d.d }}</span><div style="flex:6"><div class="bar" style="width:{{ 100*d.n/mx }}%"></div></div><span style="flex:0 0 40px" class="num">{{ d.n }}</span></div>
+{% else %}<span class="muted">No redemptions yet.</span>{% endfor %}</div>
+<h2>Recent fraud flags</h2>
+{% set events = flags %}{% include "admin/_events_table.html" %}
+<p><a href="{{ url_for('admin.events') }}">All flags &rarr;</a></p>
+{% endblock %}

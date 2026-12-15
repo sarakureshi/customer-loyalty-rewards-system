@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Rewards</h1><p class="muted">Your balance: <b>{{ balance }}</b> points</p>
+{% for r in rewards %}
+<div class="card row" style="align-items:center"><div style="flex:3"><b>{{ r.name }}</b><br><span class="muted">{{ r.cost }} points &middot; {{ r.stock }} left</span></div>
+<form method="post" action="{{ url_for('customer.claim', rid=r.id) }}" style="flex:1;text-align:right"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<button {% if r.stock<1 or balance<r.cost %}disabled style="opacity:.5"{% endif %}>Claim</button></form></div>
+{% else %}<p class="muted">No rewards available yet.</p>{% endfor %}
+{% endblock %}

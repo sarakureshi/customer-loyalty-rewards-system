@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ u.email }}</h1>
+<p>Balance <b>{{ balance }}</b> points &middot; {% if u.blocked %}<span class="pill flag">blocked</span>{% else %}active{% endif %}</p>
+<div class="row">
+<form class="card" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="block"><input type="hidden" name="blocked" value="{{ 0 if u.blocked else 1 }}">
+<button class="{{ '' if u.blocked else 'danger' }}">{{ 'Unblock customer' if u.blocked else 'Block customer' }}</button><p class="muted">Blocked customers cannot redeem codes.</p></form>
+<form class="card" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="adjust">
+<label>Adjust points (+/-)</label><input name="delta" type="number" required><label>Reason</label><input name="reason" required><p><button>Apply</button></p></form></div>
+<h2>Ledger</h2>{% include "admin/_ledger.html" %}
+<h2>Activity</h2>{% include "admin/_events_table.html" %}
+{% endblock %}

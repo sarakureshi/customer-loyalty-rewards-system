@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Buy a box. Find the code. Earn rewards.</h1>
+<div class="card">
+<p>Every box has a unique code printed inside, under the flap. Create a free account, enter the code, and collect points you can swap for rewards.</p>
+<p><a class="btn" href="{{ url_for('customer.register') }}">Create account</a> <a class="btn secondary" style="background:none;color:inherit;border:1px solid var(--line)" href="{{ url_for('customer.login') }}">Log in</a></p>
+</div>
+<p class="muted">Each code works once. Codes found outside a box or already used will be rejected.</p>
+{% endblock %}

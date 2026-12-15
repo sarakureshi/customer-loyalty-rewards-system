@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>Rewards catalogue</h1>
+<form class="card" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><b>Add a reward</b>
+<div class="row"><div style="flex:3"><label>Name</label><input name="name" required></div><div><label>Cost (points)</label><input name="cost" type="number" min="1" required></div><div><label>Stock</label><input name="stock" type="number" min="0" required></div></div>
+<p><button>Add</button></p></form>
+{% for r in rewards %}
+<form class="card" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}">
+<div class="row" style="align-items:end"><div style="flex:3"><label>Name</label><input name="name" value="{{ r.name }}" required></div><div><label>Cost</label><input name="cost" type="number" min="1" value="{{ r.cost }}"></div><div><label>Stock</label><input name="stock" type="number" min="0" value="{{ r.stock }}"></div>
+<div><label><input type="checkbox" name="active" {% if r.active %}checked{% endif %}> Visible</label><button class="small">Save</button></div></div></form>
+{% endfor %}
+{% endblock %}

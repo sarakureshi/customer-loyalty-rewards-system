@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>Admin login</h1>
+<form class="card" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>Password</label><input name="password" type="password" required autofocus>
+<p><button>Log in</button></p></form>
+{% endblock %}
